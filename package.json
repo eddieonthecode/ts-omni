@@ -1,6 +1,6 @@
 {
   "name": "@e12e/ts-omni",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "TypeScript-first core library for any application — request/response models, validation, type-safe i18n, and DTO transformation.",
   "keywords": [
     "typescript",
@@ -12,11 +12,15 @@
     "class-validator",
     "class-transformer"
   ],
-  "author": "e12e",
+  "author": "e12e - eddieonthecode",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/e12e/ts-omni.git"
+    "url": "https://github.com/eddieonthecode/ts-omni.git"
+  },
+  "homepage": "https://github.com/eddieonthecode/ts-omni#readme",
+  "bugs": {
+    "url": "https://github.com/eddieonthecode/ts-omni/issues"
   },
   "type": "module",
   "sideEffects": false,
@@ -53,43 +57,43 @@
   },
   "exports": {
     "./i18n": {
-      "types": "./src/i18n/index.ts",
+      "types": "./dist/i18n/index.d.ts",
       "import": "./dist/i18n/index.js",
       "require": "./dist/i18n/index.js",
       "default": "./dist/i18n/index.js"
     },
     "./request/dto": {
-      "types": "./src/request/dto/index.ts",
+      "types": "./dist/request/dto/index.d.ts",
       "import": "./dist/request/dto/index.js",
       "require": "./dist/request/dto/index.js",
       "default": "./dist/request/dto/index.js"
     },
     "./request": {
-      "types": "./src/request/index.ts",
+      "types": "./dist/request/index.d.ts",
       "import": "./dist/request/index.js",
       "require": "./dist/request/index.js",
       "default": "./dist/request/index.js"
     },
     "./response/express": {
-      "types": "./src/response/express/index.ts",
+      "types": "./dist/response/express/index.d.ts",
       "import": "./dist/response/express/index.js",
       "require": "./dist/response/express/index.js",
       "default": "./dist/response/express/index.js"
     },
     "./response": {
-      "types": "./src/response/index.ts",
+      "types": "./dist/response/index.d.ts",
       "import": "./dist/response/index.js",
       "require": "./dist/response/index.js",
       "default": "./dist/response/index.js"
     },
     "./util": {
-      "types": "./src/util/index.ts",
+      "types": "./dist/util/index.d.ts",
       "import": "./dist/util/index.js",
       "require": "./dist/util/index.js",
       "default": "./dist/util/index.js"
     },
     "./validation": {
-      "types": "./src/validation/index.ts",
+      "types": "./dist/validation/index.d.ts",
       "import": "./dist/validation/index.js",
       "require": "./dist/validation/index.js",
       "default": "./dist/validation/index.js"
