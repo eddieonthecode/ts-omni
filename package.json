@@ -1,0 +1,98 @@
+{
+  "name": "@e12e/ts-omni",
+  "version": "2.0.0",
+  "description": "TypeScript-first core library for any application — request/response models, validation, type-safe i18n, and DTO transformation.",
+  "keywords": [
+    "typescript",
+    "validation",
+    "i18n",
+    "dto",
+    "request",
+    "response",
+    "class-validator",
+    "class-transformer"
+  ],
+  "author": "e12e",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/e12e/ts-omni.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "prebuild": "node scripts/prebuild.cjs",
+    "build": "tsc",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "prepublishOnly": "node scripts/prebuild.cjs --publish && tsc"
+  },
+  "peerDependencies": {
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "express": "^4.0.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "express": "^5.2.1",
+    "tsx": "^4.23.0",
+    "typescript": "5.5.4"
+  },
+  "exports": {
+    "./i18n": {
+      "types": "./src/i18n/index.ts",
+      "import": "./dist/i18n/index.js",
+      "require": "./dist/i18n/index.js",
+      "default": "./dist/i18n/index.js"
+    },
+    "./request/dto": {
+      "types": "./src/request/dto/index.ts",
+      "import": "./dist/request/dto/index.js",
+      "require": "./dist/request/dto/index.js",
+      "default": "./dist/request/dto/index.js"
+    },
+    "./request": {
+      "types": "./src/request/index.ts",
+      "import": "./dist/request/index.js",
+      "require": "./dist/request/index.js",
+      "default": "./dist/request/index.js"
+    },
+    "./response/express": {
+      "types": "./src/response/express/index.ts",
+      "import": "./dist/response/express/index.js",
+      "require": "./dist/response/express/index.js",
+      "default": "./dist/response/express/index.js"
+    },
+    "./response": {
+      "types": "./src/response/index.ts",
+      "import": "./dist/response/index.js",
+      "require": "./dist/response/index.js",
+      "default": "./dist/response/index.js"
+    },
+    "./util": {
+      "types": "./src/util/index.ts",
+      "import": "./dist/util/index.js",
+      "require": "./dist/util/index.js",
+      "default": "./dist/util/index.js"
+    },
+    "./validation": {
+      "types": "./src/validation/index.ts",
+      "import": "./dist/validation/index.js",
+      "require": "./dist/validation/index.js",
+      "default": "./dist/validation/index.js"
+    }
+  }
+}
