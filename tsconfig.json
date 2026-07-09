@@ -19,8 +19,8 @@
     "outDir": "dist",
     "rootDir": "src",
     "lib": ["ES2022", "DOM"],
-    "module": "nodenext",
-    "moduleResolution": "nodenext"
+    "module": "es2022",
+    "moduleResolution": "bundler"
   },
   "exclude": ["node_modules", "dist"],
   "include": ["src"]

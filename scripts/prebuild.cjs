@@ -70,12 +70,8 @@ const exportMap = {};
 for (const p of barrelPaths) {
   const distRoot = p === '.' ? 'index' : p.slice(2) + '/index'; // strip leading "./"
 
-  const typesPath = isPublish 
-    ? `./dist/${distRoot}.d.ts` 
-    : `./src/${distRoot}.ts`;
-
   exportMap[p] = {
-    types: typesPath,
+    types: `./dist/${distRoot}.d.ts`,
     import: `./dist/${distRoot}.js`,
     require: `./dist/${distRoot}.js`,
     default: `./dist/${distRoot}.js`,
