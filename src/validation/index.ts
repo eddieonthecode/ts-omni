@@ -1,5 +1,5 @@
 import { plainToInstance } from "class-transformer";
-import { validate, ValidationError } from "class-validator";
+import { validate, validateSync, ValidationError } from "class-validator";
 
 export * from "./match-regex.validator.js";
 export * from "./match.validator.js";
@@ -46,6 +46,45 @@ export async function validateObject<T extends object>(
 
   // Validate the instance
   const result = await validate(instance, {
+    whitelist: options?.whitelist ?? true,
+    forbidNonWhitelisted: options?.forbidNonWhitelisted ?? true,
+  });
+
+  if (result.length > 0) {
+    return { success: false, errors: mapValidationErrors(result) };
+  }
+
+  return { success: true, data: instance as T };
+}
+
+/**
+ * Validates a plain object against a class-validator decorated class (synchronous version).
+ *
+ * @template T - The type of the model to validate.
+ * @param targetClass - The class constructor to use for validation.
+ * @param body - The plain object to validate.
+ * @returns An object indicating success or failure, containing either the validated data or field errors.
+ * @example
+ * ```ts
+ * class LoginReqDTO {
+ *   \@IsEmail()
+ *   email: string;
+ * }
+ *
+ * const { success, data, errors } = validateObjectSync(LoginReqDTO, { email: "invalid-email" });
+ * if (!success) {
+ *   console.log(errors);
+ * }
+ * ```
+ */
+export function validateObjectSync<T extends object>(
+  targetClass: new () => T,
+  body: T,
+  options?: { whitelist?: boolean; forbidNonWhitelisted?: boolean },
+) {
+  const instance = plainToInstance(targetClass, body);
+
+  const result = validateSync(instance, {
     whitelist: options?.whitelist ?? true,
     forbidNonWhitelisted: options?.forbidNonWhitelisted ?? true,
   });

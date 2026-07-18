@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { validateObject, toSnakeCase, mapValidationErrors } from "../src/validation/index.js";
+import { validateObject, validateObjectSync, toSnakeCase, mapValidationErrors } from "../src/validation/index.js";
 import { IsEmail, IsString, MinLength } from "class-validator";
 
 class LoginDTO {
@@ -33,6 +33,37 @@ describe("validateObject", () => {
 
   it("validates and transforms data", async () => {
     const result = await validateObject(LoginDTO, {
+      email: "test@example.com",
+      password: "secret123",
+    });
+    assert.equal(result.success, true);
+    const data = (result as any).data;
+    assert.equal(data.email, "test@example.com");
+    assert.equal(data.password, "secret123");
+  });
+});
+
+describe("validateObjectSync", () => {
+  it("returns success with valid data", () => {
+    const result = validateObjectSync(LoginDTO, {
+      email: "test@example.com",
+      password: "secret123",
+    });
+    assert.equal(result.success, true);
+    assert.equal((result as any).data.email, "test@example.com");
+  });
+
+  it("returns errors with invalid data", () => {
+    const result = validateObjectSync(LoginDTO, {
+      email: "invalid",
+      password: "123",
+    });
+    assert.equal(result.success, false);
+    assert.ok((result as any).errors.length > 0);
+  });
+
+  it("validates and transforms data", () => {
+    const result = validateObjectSync(LoginDTO, {
       email: "test@example.com",
       password: "secret123",
     });

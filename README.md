@@ -18,7 +18,7 @@ pnpm add class-transformer class-validator
 
 ```typescript
 // Import specific modules (tree-shaking friendly)
-import { validateObject } from "@e12e/ts-omni/validation";
+import { validateObject, validateObjectSync } from "@e12e/ts-omni/validation";
 import { ApiResponse } from "@e12e/ts-omni/response";
 import { PaginatedQueryDto } from "@e12e/ts-omni/request/dto";
 ```
@@ -136,7 +136,16 @@ Validated DTO classes with `class-validator` decorators.
 import { validateObject } from "@e12e/ts-omni/validation";
 import { PaginatedQueryDto, SearchParamsDto, SortParamsDto } from "@e12e/ts-omni/request/dto";
 
+// Async version
 const { success, data, errors } = await validateObject(PaginatedQueryDto, {
+  page: 1,
+  limit: 20,
+  search: { keyword: "john", fields: ["name"] },
+  sort: [{ field: "name", order: "asc" }],
+});
+
+// Or sync version (no await needed)
+const { success: syncSuccess, data: syncData } = validateObjectSync(PaginatedQueryDto, {
   page: 1,
   limit: 20,
   search: { keyword: "john", fields: ["name"] },
@@ -248,6 +257,20 @@ const { success, data, errors } = await validateObject(LoginDTO, {
   email: "invalid",
 });
 ```
+
+### `validateObjectSync`
+
+Synchronous version — same API, no `await` needed. Uses `validateSync` from `class-validator`.
+
+```typescript
+import { validateObjectSync } from "@e12e/ts-omni/validation";
+
+const { success, data, errors } = validateObjectSync(LoginDTO, {
+  email: "invalid",
+});
+```
+
+> **Note:** Only use `validateObjectSync` when all validators are synchronous. If your DTOs use async validators, stick with `validateObject`.
 
 ### Custom Decorators
 

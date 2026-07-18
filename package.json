@@ -1,6 +1,6 @@
 {
   "name": "@e12e/ts-omni",
-  "version": "2.0.1",
+  "version": "2.0.3",
   "description": "TypeScript-first core library for any application — request/response models, validation, type-safe i18n, and DTO transformation.",
   "keywords": [
     "typescript",
